@@ -42,3 +42,6 @@ Route::post('/bids/{bid}/accept', [BidController::class, 'accept'])
     ->whereNumber('bid');
 
 require __DIR__.'/auth.php';
+
+Route::post('/projects/{project}/rating', [\App\Http\Controllers\RatingController::class, 'store'])
+    ->middleware(['auth', 'role:client'])->name('ratings.store');
