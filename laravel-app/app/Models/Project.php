@@ -11,5 +11,6 @@ class Project extends Model
     protected $casts = ['deadline' => 'datetime'];
     public function client() { return $this->belongsTo(User::class, 'client_id'); }
     public function bids()   { return $this->hasMany(Bid::class); }
-    
+    public function scopeOpen($query) { return $query->where('status', 'open'); }
+
 }

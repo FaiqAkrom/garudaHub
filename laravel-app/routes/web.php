@@ -42,3 +42,4 @@ Route::post('/bids/{bid}/accept', [BidController::class, 'accept'])
     ->whereNumber('bid');
 
 require __DIR__.'/auth.php';
+Route::get('/tentang', fn () => 'Garuda-Hub: platform lelang proyek IT mahasiswa UNEJ.')->name('about');
