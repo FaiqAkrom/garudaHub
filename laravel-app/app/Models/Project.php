@@ -12,5 +12,5 @@ class Project extends Model
     public function client() { return $this->belongsTo(User::class, 'client_id'); }
     public function bids()   { return $this->hasMany(Bid::class); }
     public function rating() { return $this->hasOne(Rating::class); }
-    
+    public function scopeOpen($query) { return $query->where('status', 'open'); }
 }
