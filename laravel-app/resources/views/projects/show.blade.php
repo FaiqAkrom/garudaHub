@@ -173,10 +173,47 @@
                                     </button>
                                 </form>
                             @endif
+
+                            
                         </div>
                     @endforeach
                 </div>
             @endif
+
+            <!-- Rating Section -->
+            <div class="mt-8 pt-6 border-t border-gray-200">
+                @if ($project->rating)
+                    <div class="p-5 bg-amber-50 border border-amber-200 rounded-lg">
+                        <p class="font-semibold text-amber-900">Rating: {{ $project->rating->score }}/5</p>
+                        @if ($project->rating->comment)
+                            <p class="whitespace-pre-line text-sm text-gray-700 mt-2">{{ $project->rating->comment }}</p>
+                        @endif
+                    </div>
+                @elseif (auth()->check() && auth()->id() === $project->client_id && $project->status === 'awarded')
+                    <div class="p-6 bg-gray-50 border border-gray-200 rounded-xl">
+                        <h3 class="text-base font-semibold text-gray-900 mb-3">Beri Rating Developer</h3>
+                        <form method="POST" action="{{ route('ratings.store', $project) }}" class="space-y-4">
+                            @csrf
+                            <div>
+                                <label class="block text-xs font-medium text-gray-700 mb-1">Skor (1–5)</label>
+                                <select name="score" required class="w-full sm:w-32 text-sm border-gray-300 rounded-lg shadow-sm focus:border-indigo-500 focus:ring-indigo-500">
+                                    @for ($i = 5; $i >= 1; $i--)
+                                        <option value="{{ $i }}">{{ $i }}</option>
+                                    @endfor
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-xs font-medium text-gray-700 mb-1">Ulasan</label>
+                                <textarea name="comment" maxlength="1000" rows="3" class="w-full text-sm border-gray-300 rounded-lg shadow-sm focus:border-indigo-500 focus:ring-indigo-500" placeholder="Ulasan (opsional)"></textarea>
+                            </div>
+                            <button type="submit" class="bg-indigo-600 hover:bg-indigo-700 text-white font-medium px-5 py-2 rounded-lg text-sm shadow transition">
+                                Kirim Rating
+                            </button>
+                        </form>
+                    </div>
+                @endif
+            </div>
+
         </div>
     </main>
 </body>

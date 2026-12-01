@@ -79,6 +79,8 @@ class BidController extends Controller
         $project = $bid->project;
 
         abort_unless($project->client_id === auth()->id(), 403);
+        abort_unless($project->status === 'open', 403);
+        abort_unless($bid->status === 'pending', 403);
 
         DB::transaction(function () use ($bid, $project) {
             $project->bids()->where('id', '!=', $bid->id)->update(['status' => 'rejected']);
